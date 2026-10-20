@@ -4,6 +4,14 @@ return {
     inlay_hints = { enabled = false },
     servers = {
       regols = { enabled = false },
+
+      -- the default root_dir stops at the first dir with any *.rego file,
+      -- hiding packages from parent dirs (e.g. "Unresolved reference")
+      regal = {
+        root_dir = function(bufnr, on_dir)
+          on_dir(vim.fs.root(bufnr, { ".regal", ".regal.yaml", ".git" }))
+        end,
+      },
       ["*"] = {
         keys = {
           -- I want to use gr for "Go Replace" (ReplaceWithRegister plugin)
