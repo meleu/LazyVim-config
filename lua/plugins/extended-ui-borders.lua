@@ -22,6 +22,11 @@ return {
       presets = {
         lsp_doc_border = true,
       },
+      views = {
+        hover = {
+          size = { max_width = 80 },
+        },
+      },
     },
   },
   {
