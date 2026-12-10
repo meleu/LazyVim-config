@@ -1,7 +1,7 @@
 return {
-  "tadaa/vimade",
-  opts = {
-    recipe = { "default", { animate = true } },
-    fadelevel = 0.7,
-  },
+  -- "tadaa/vimade",
+  -- opts = {
+  --   recipe = { "default", { animate = true } },
+  --   fadelevel = 0.7,
+  -- },
 }
