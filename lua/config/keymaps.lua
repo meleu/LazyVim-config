@@ -21,6 +21,31 @@ vim.keymap.set("n", "<leader>fY", ':let @+ = expand("%:p")<cr>', {
   desc = "Yank full file path",
 })
 
+-- in visual mode, also include the selected line range (e.g. file.lua#L13-L23)
+local function yank_path_with_lines(modifier)
+  local selection_start_line = vim.fn.line("v")
+  local cursor_line = vim.fn.line(".")
+  local first = math.min(selection_start_line, cursor_line)
+  local last = math.max(selection_start_line, cursor_line)
+
+  local ref = vim.fn.expand("%" .. modifier) .. "#L" .. first
+  if last ~= first then
+    ref = ref .. "-L" .. last
+  end
+
+  vim.fn.setreg("+", ref)
+  -- leave visual mode, like a regular yank does
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
+  vim.notify("Yanked: " .. ref)
+end
+
+vim.keymap.set("x", "<leader>fy", function()
+  yank_path_with_lines(":.")
+end, { desc = "Yank relative file path with lines" })
+vim.keymap.set("x", "<leader>fY", function()
+  yank_path_with_lines(":p")
+end, { desc = "Yank full file path with lines" })
+
 ---------------------------
 --[ VSCode only configs ]--
 ---------------------------
